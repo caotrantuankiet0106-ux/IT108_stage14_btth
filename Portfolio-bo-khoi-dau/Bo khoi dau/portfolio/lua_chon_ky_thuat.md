@@ -1,0 +1,12 @@
+# Lựa chọn kỹ thuật và lý do
+
+## 1. Cách dựng lưới dự án (1, 2, 4 thẻ mỗi dòng)
+
+**Lựa chọn:** dùng Flexbox với `flex-wrap: wrap`, `gap: 24px`, mỗi `article.project-card` đặt `flex: 1 1 220px` (không đặt `width`, không đặt lề). **Lý do:** với bề rộng nội dung 358 px ở 390 px thì hai thẻ cần 220 + 24 + 220 = 464 px nên chỉ còn một thẻ mỗi dòng; ở 768 px vùng nội dung rộng 704 px, hai thẻ cần 464 px vừa đủ trong khi ba thẻ cần 708 px nên ra đúng hai thẻ; ở 1024 px vùng rộng 960 px, bốn thẻ cần 4 × 220 + 3 × 24 = 952 px nên ra đúng bốn thẻ; ở 1280 px chỉ có bốn thẻ nên vẫn là bốn. Hệ số giãn 1 giúp các thẻ cùng dòng rộng bằng nhau và lấp kín hàng. Mình đã thử đặt bề rộng cố định theo phần trăm kiểu `width: 25%` nhưng như vậy ở 390 px vẫn bị bốn cột chật, còn đổi sang cơ sở theo px cố định thì khi phóng to trang ở 768 px ba thẻ bị nhảy xuống dòng lẻ.
+
+## 2. Cách đặt điểm ngắt và thứ tự viết
+
+**Lựa chọn:** viết quy tắc gốc cho điện thoại trước, sau đó chỉ có đúng hai khối `@media (min-width: 768px)` và `@media (min-width: 1024px)` đặt ở cuối tệp CSS. **Lý do:** màn hình điện thoại là trường hợp hẹp nhất nên làm mặc định thì không phải ghi đè nhiều; từ 768 px mới cho phần đầu trang, phần giới thiệu và chân trang xếp ngang, tăng đệm vùng nội dung lên 0 32px, ảnh giới thiệu lên 240 px; từ 1024 px mới cho khối liên hệ xếp ngang, ảnh giới thiệu lên 320 px và giảm cơ sở thẻ kỹ năng xuống 140 px để đủ sáu thẻ một dòng. Đặt theo số đo bề rộng thay vì theo tên máy vì mọi thiết bị có cùng bề rộng sẽ nhận cùng bố cục, dễ kiểm tra ở bốn mốc 390, 768, 1024 và 1280 px. Các khối đặt sau quy tắc gốc nên không bị quy tắc gốc viết sau đè lên. 
+## 3. Cách căn giữa vùng nội dung và giữ trang không cuộn ngang
+
+**Lựa chọn:** dùng một lớp `.container` với `max-width: 1152px`, `margin: 0 auto`, đệm ngang 16 px ở điện thoại và 32 px từ 768 px; ảnh dùng `img { max-width: 100%; height: auto; }`, mọi phần tử dùng `box-sizing: border-box`, ảnh giới thiệu có bề rộng cố định nhỏ 160, 240, 320 px và ảnh dự án đặt `width: 100%`. **Lý do:** khi kéo bề rộng từ 320 px tới 1400 px, vùng nội dung luôn bằng bề rộng cửa sổ trừ hai lần đệm nên ở 320 px là 288 px, ở 390 px là 358 px, ở 768 px là 704 px, ở 1024 px là 960 px, ở 1280 px là 1088 px và từ 1152 px trở lên thì khung đứng yên giữa màn hình, không phần tử nào rộng quá khung nên không sinh thanh cuộn ngang. Ảnh co theo `max-width: 100%` và giữ tỷ lệ nhờ `height: auto`, còn thuộc tính `width` và `height` trong HTML giữ chỗ sẵn cho ảnh để nội dung không bị nhảy khi ảnh tải xong.

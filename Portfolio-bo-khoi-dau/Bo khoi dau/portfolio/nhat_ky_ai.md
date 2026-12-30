@@ -1,0 +1,17 @@
+# Nhật ký làm việc với AI (giữ - sửa - loại bỏ)
+
+Bảng dưới chỉ ghi các đoạn mình nhờ AI ở mức AI-2 cho biểu mẫu liên hệ (phần B); các phần khác mình tự làm nên không ghi vào đây.
+
+| Đoạn mã AI viết | Quyết định | Lý do | Bằng chứng |
+|---|---|---|---|
+| Khung biểu mẫu `<form class="contact-form" action="/lien-he" method="post">` với bốn ô có `<label for="...">` trùng `id`, `id` nối bằng gạch ngang, `name` nối bằng gạch dưới, ô họ tên `required minlength="2" maxlength="60"`, ô email `type="email" required`, ô lời nhắn `textarea required minlength="10" maxlength="500"` | Giữ | Mình nhờ AI dựng khung form theo đúng mẫu trong bản thiết kế, các ràng buộc bắt buộc và độ dài đều đúng yêu cầu đề nên giữ nguyên, chỉ tự đổi lại phần pattern số điện thoại ở ngoài | `kiem_tra.py` báo Đạt các mục "Biểu mẫu form.contact-form: action=\"/lien-he\", method=\"post\""; "Ô nào cũng có nhãn, for của nhãn trùng id của ô"; "Ô Họ tên: minlength 2, maxlength 60" |
+| Ban đầu AI chỉ viết `.form-field input { padding: 10px 12px; border: 1px solid #7d8c88; }` và để nhãn nằm cùng dòng với ô nhập | Sửa | Xem trên trình duyệt thấy nhãn dính bên cạnh ô nhập, ô nhập lại không rộng hết form nên mình bảo AI thêm `.form-field label { display: block; }` và gom chung `input, textarea` với `display: block; width: 100%;` cùng phông Be Vietnam Pro, cỡ 1rem, dòng 1.6 | `kiem_tra.py` báo Đạt "Ô nhập: khối, rộng 100% vùng biểu mẫu", "Nhãn nằm riêng một dòng phía trên ô (display: block)" và "Vùng chạm của ô nhập cao từ 44 px ở cả bốn bề rộng" |
+| AI viết `<textarea id="loi-nhan" name="loi_nhan" rows="6"></textarea>` | Loại bỏ | Đem chạy thử thì bộ kiểm báo thuộc tính `rows` không nằm trong danh sách được phép, mình bỏ hẳn `rows` rồi đặt `.form-field textarea { height: 160px; }` trong CSS, ô vẫn đủ cao để gõ nhiều dòng | `kiem_tra.py` báo Đạt mục "Chỉ dùng kiểu ô, thuộc tính đã học; không dùng ARIA" và "Vùng chạm của ô nhập cao từ 44 px ở cả bốn bề rộng" |
+| Nút gửi AI viết là `<button type="submit" class="button-primary">Gửi lời nhắn</button>` và đoạn gợi ý phía trên biểu mẫu `<p class="form-hint">` | Giữ | Mình muốn nút gửi trông giống nút chính ở phần giới thiệu nên AI cho dùng lại lớp `.button-primary` đã có, nút vẫn đủ cao để bấm trên điện thoại; dòng gợi ý dùng chữ nhỏ màu xám cho dễ phân biệt với nhãn | `kiem_tra.py` báo Đạt "Có nút gửi (button type=\"submit\")" và "Vùng chạm của nút chính (cả nút Gửi lời nhắn) cao từ 44 px ở cả bốn bề rộng" |
+
+## Câu lệnh đã gửi AI
+
+1. "chào bạn, mình đang làm phần liên hệ cho trang portfolio, bạn viết giúp mình khung HTML cái form với, gồm có ô họ tên, ô email, ô số điện thoại với ô lời nhắn, thẻ form gửi tới /lien-he bằng post, mỗi ô có nhãn riêng với lại đủ mấy cái ràng buộc bắt buộc, độ dài tối thiểu tối đa giúp mình nha"
+2. "bạn xem giúp mình phần CSS cho mấy ô nhập với cái nhãn, mình muốn nhãn nằm riêng một dòng phía trên ô, ô nhập rộng hết form, chữ trong ô dùng phông Be Vietnam Pro cỡ 1rem, viền với bo góc theo bảng màu trong file thiết kế, mà bấm trên điện thoại phải đủ cao để dễ bấm nữa"
+3. "ô lời nhắn mình muốn nó cao tầm 160px mà lúc nãy bạn cho mình cái thuộc tính rows bị bộ kiểm báo là không được dùng, bạn bỏ rows đi rồi chỉnh chiều cao bằng CSS giúp mình với"
+4. "nút gửi với dòng chữ gợi ý phía trên form bạn làm sao cho đồng bộ với nút chính ở phần giới thiệu luôn, nút gửi thì dùng lại lớp button-primary cho khỏi phải viết CSS mới, còn dòng gợi ý cho chữ nhỏ màu nhạt hơn chữ chính"
